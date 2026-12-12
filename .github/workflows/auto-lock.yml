@@ -1,0 +1,32 @@
+# Locks every newly opened issue, so only collaborators can comment on it and an outsider's
+# comment can never render on status.eatsfortheweek.app. This is not an Upptime workflow:
+# Upptime's template update rewrites only its own eight workflow files and leaves this one.
+# Upptime unlocks an issue before it comments on or closes it, then locks it again.
+name: Lock new issues
+on:
+  issues:
+    types: [opened]
+permissions:
+  issues: write
+jobs:
+  lock:
+    name: Lock the new issue
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lock it unless it is already locked
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          locked() { [ "$(gh api "repos/$REPO/issues/$NUMBER" --jq .locked)" = true ]; }
+          if locked; then
+            echo "Issue #$NUMBER is already locked"
+          elif gh api -X PUT "repos/$REPO/issues/$NUMBER/lock" -f lock_reason=resolved; then
+            echo "Locked issue #$NUMBER"
+          elif locked; then
+            echo "Issue #$NUMBER was locked meanwhile"
+          else
+            echo "FAILED: issue #$NUMBER is not locked"
+            exit 1
+          fi

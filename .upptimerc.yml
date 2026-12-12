@@ -1,31 +1,47 @@
-# Change these first
-owner: upptime # Your GitHub organization or username, where this repository lives
-repo: upptime # The name of this repository
-
+# Upptime configuration for the Eats for the Week status page (weekly-eats#1828).
+# This file is pushed to weekly-eats-hq/status; the workflows under .github/workflows/ are
+# generated from it. UptimeRobot stays the alarm; this page checks once an hour.
+owner: weekly-eats-hq
+repo: status
+user-agent: weekly-eats-hq
+# Strict allowlist of repository secrets the checks may read (names only, never values).
+secrets:
+  - STATUS_PROBE_TOKEN
 sites:
-  - name: Google
-    url: https://www.google.com
-  - name: Wikipedia
-    url: https://en.wikipedia.org
-  - name: Hacker News
-    url: https://news.ycombinator.com
-  - name: Secret Site
-    url: $SECRET_SITE
-
+  - name: Eats for the Week
+    slug: weekly-eats
+    url: https://eatsfortheweek.app/api/health
+    # Production answers unverified automated clients with 429; this header passes the
+    # status-probe-bypass firewall rule on /api/health.
+    headers:
+      - 'x-status-probe: $STATUS_PROBE_TOKEN'
+    expectedStatusCodes:
+      - 200
+    __dangerous__body_down_if_text_missing: '"status":"ok"'
+assignees: []
+workflowSchedule:
+  uptime: '0 * * * *'
+  responseTime: '40 23 * * *'
+  graphs: '10 0 * * *'
+  staticSite: '15 1 * * *'
+  summary: '20 0 * * *'
+  updateTemplate: '30 0 * * *'
+  updates: '45 3 * * *'
+# Keep short incidents in the public history instead of deleting them.
+skipDeleteIssues: true
 status-website:
-  # Add your custom domain name, or remove the `cname` line if you don't have a domain
-  # Uncomment the `baseUrl` line if you don't have a custom domain and add your repo name there
-  cname: demo.upptime.js.org
-  # baseUrl: /your-repo-name
-  logoUrl: https://raw.githubusercontent.com/upptime/upptime.js.org/master/static/img/icon.svg
-  name: Upptime
-  introTitle: "**Upptime** is the open-source uptime monitor and status page, powered entirely by GitHub."
-  introMessage: This is a sample status page which uses **real-time** data from our [GitHub repository](https://github.com/upptime/upptime). No server required — just GitHub Actions, Issues, and Pages. [**Get your own for free**](https://github.com/upptime/upptime)
+  cname: status.eatsfortheweek.app
+  name: Eats for the Week status
+  logoUrl: https://status.eatsfortheweek.app/icon.svg
+  favicon: https://status.eatsfortheweek.app/icon.svg
+  faviconSvg: https://status.eatsfortheweek.app/icon.svg
+  themeUrl: https://status.eatsfortheweek.app/weekly-eats-theme.css
+  introTitle: 'Eats for the Week status'
+  introMessage: This page shows whether Eats for the Week is up. The site is checked once an hour, and any incident is posted here with the date and time. For help with an account, visit the [help center](https://support.eatsfortheweek.app).
   navbar:
     - title: Status
       href: /
-    - title: GitHub
-      href: https://github.com/$OWNER/$REPO
-
-# Upptime also supports notifications, assigning issues, and more
-# See https://upptime.js.org/docs/configuration
+    - title: Help center
+      href: https://support.eatsfortheweek.app
+    - title: Eats for the Week
+      href: https://eatsfortheweek.app
