@@ -49,3 +49,7 @@
   --graph-opacity: 1;
   --graph-filter: none;
 }
+/* No site is monitored, so the Live Status heading, its duration buttons and its empty list are hidden. */
+.f:has(+ .live-status), .live-status {
+  display: none;
+}

@@ -1,27 +1,16 @@
 # Upptime configuration for the Eats for the Week status page (weekly-eats#1828).
 # This file is pushed to weekly-eats-hq/status; the workflows under .github/workflows/ are
-# generated from it. UptimeRobot stays the alarm; this page checks once an hour.
+# generated from it. UptimeRobot stays the alarm; this page makes no check, and notices are posted by hand.
 owner: weekly-eats-hq
 repo: status
 user-agent: weekly-eats-hq
-# Strict allowlist of repository secrets the checks may read (names only, never values).
-secrets:
-  - STATUS_PROBE_TOKEN
-sites:
-  - name: Eats for the Week
-    slug: weekly-eats
-    url: https://eatsfortheweek.app/api/health
-    # Production answers unverified automated clients with 429; this header passes the
-    # status-probe-bypass firewall rule on /api/health.
-    headers:
-      - 'x-status-probe: $STATUS_PROBE_TOKEN'
-    expectedStatusCodes:
-      - 200
-    __dangerous__body_down_if_text_missing: '"status":"ok"'
+# Strict allowlist of repository secrets the workflows may read: none. An empty list renders '{}';
+# leaving the key out would bind Upptime's long default list.
+secrets: []
+# No site is monitored. Upptime needs the key, and an empty list makes its checks do nothing.
+sites: []
 assignees: []
 workflowSchedule:
-  uptime: '0 * * * *'
-  responseTime: '40 23 * * *'
   graphs: '10 0 * * *'
   staticSite: '15 1 * * *'
   summary: '20 0 * * *'
@@ -29,6 +18,9 @@ workflowSchedule:
   updates: '45 3 * * *'
 # Keep short incidents in the public history instead of deleting them.
 skipDeleteIssues: true
+# Shown when no notice is open. Upptime's own words promise a check this page does not make.
+i18n:
+  allSystemsOperational: 'No open notices'
 status-website:
   cname: status.eatsfortheweek.app
   name: Eats for the Week status
@@ -37,7 +29,7 @@ status-website:
   faviconSvg: https://status.eatsfortheweek.app/icon.svg
   themeUrl: https://status.eatsfortheweek.app/weekly-eats-theme.css
   introTitle: 'Eats for the Week status'
-  introMessage: This page shows whether Eats for the Week is up. The site is checked once an hour, and any incident is posted here with the date and time. For help with an account, visit the [help center](https://support.eatsfortheweek.app).
+  introMessage: This page posts a notice when Eats for the Week has an outage or a problem with saved data, with the date and time. For help with an account, visit the [help center](https://support.eatsfortheweek.app).
   navbar:
     - title: Status
       href: /
